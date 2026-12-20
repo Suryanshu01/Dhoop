@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhoop • PEC Chandigarh</title><link rel="stylesheet" href="styles.css">
+</head><body>
+<header>
+<a class="brand" style="text-decoration:none;color:inherit" href="index.html" aria-label="Return to Sun Lens"><svg viewBox="0 0 50 42" width="45" fill="#ff762c"><path d="M9 29a16 16 0 0 1 32 0Z"/><g stroke="#ff762c" stroke-width="3.3" stroke-linecap="round"><path d="M25 3v5M12 7l3 4M38 7l-3 4M4 17l4 2M46 17l-4 2M4 29h42M11 35h28M20 40h10"/></g></svg>Dhoop</a>
+<div class="loc"><i data-i="pin"></i>PEC Chandigarh <button class="demo info">Demo map</button></div>
+<div class="space"></div><a href="index.html" class="lensback">Sun lens</a><button class="about" id="test" aria-label="Shadow test"><i data-i="ruler"></i><span>Shadow test</span></button><button class="about info" aria-label="How it works"><i data-i="help"></i><span>How it works</span></button><button id="share" aria-label="Share"><i data-i="share"></i><span>Share</span></button>
+</header>
+<main>
+<canvas id="map" aria-label="Interactive sunlight map. Drag to move, scroll to zoom. Use the controls to select a walk or a sunny place."></canvas>
+<aside class="card">
+<div class="heading"><h1>Find a sunny walk</h1><button id="fold" aria-label="Collapse planner"><i data-i="down"></i></button></div>
+<nav><button id="walk" class="active"><i data-i="walk"></i>Walk</button><button id="sit"><i data-i="bench"></i>Find a spot</button></nav>
+<section id="walkPane">
+<div class="fields"><label><b>A</b><select id="origin" aria-label="Start"></select></label><label><b>B</b><select id="target" aria-label="Destination"></select></label><button id="swap" title="Swap start and destination"><i data-i="swap"></i></button></div>
+<div class="sub">Compare routes</div>
+<div id="choices"><button id="best"></button><button id="shortest"></button></div>
+<p id="gain" aria-live="polite"></p>
+<button class="primary" id="preview"></button>
+</section>
+<section hidden id="sitPane"><div class="sub">Time in continuous sunlight</div><div id="durations"></div><div id="spots"></div><p id="spotnote"></p></section>
+</aside>
+<div class="tools">
+<button title="Switch between north-up and angled map" id="angle"><svg width="32" height="32" viewBox="0 0 32 32"><text x="16" y="9" font-size="10" text-anchor="middle" font-weight="bold">N</text><path d="M16 11L9 28L16 24Z" fill="#fa6824"/><path d="M16 11L23 28L16 24Z" fill="#29362f"/></svg></button>
+<div><button title="Zoom in" id="plus"><i data-i="plus"></i></button><button title="Zoom out" id="minus"><i data-i="minus"></i></button></div>
+<button id="reset" title="Recenter map"><i data-i="focus"></i></button>
+<button id="layers" title="Show or hide shadows"><i data-i="layers"></i></button>
+</div>
+<div id="legend"><span class="sample"></span>Sunlight<span class="sample shade"></span>Shadow</div>
+<div id="time" class="card"><div class="when"><strong id="clock"></strong><label id="day"><span></span><i data-i="down"></i><input type="date" id="date" aria-label="Change date" min="2000-01-01" max="2099-12-31"></label></div>
+<button id="play" title="Play or pause daylight"></button>
+<div class="track"><div id="ticks"></div><div class="rail"><div id="fill"></div><div id="sun"><i data-i="sun"></i></div><input type="range" id="range" min="420" max="1080" step="1" aria-label="Time in Chandigarh"></div>
+<div class="hours"><span>7 AM</span><span>9 AM</span><span>11 AM</span><span>1 PM</span><span>3 PM</span><span>5 PM</span></div></div>
+</div>
+<div id="toast" role="status"></div>
+</main>
+<dialog><button id="close" title="Close"><i data-i="close"></i></button><h2>How Dhoop works</h2>
+<p>Choose a date and drag the sun to move through the day in Chandigarh (IST). Drag the map to explore. Tap the compass for a north-up view.</p>
+<h3>Walk in the sun</h3><p>We compare paths up to 40% longer than the shortest walk. The sunniest one spends the highest share of the trip in direct sunlight, sampled every two metres or less at 1.25 m/s. Preview the walk to see the shadows change as you move.</p>
+<h3>Find a spot</h3><p>Choose how long you want to stay. Each spot is checked minute by minute from the selected time, without travel time. Tap a result to locate it.</p>
+<h3>About the map</h3><p>This is a schematic inspired by PEC’s campus plan. Paths, heights, trees, orientation, seating and distances are illustrative. Solar angles use NOAA equations for Chandigarh. The model assumes clear skies and flat ground. Fog, clouds and actual site conditions can change the result. For demonstration only.</p>
+<div id="compute"></div>
+</dialog>
+<dialog id="field"><button id="dismiss" title="Close"><i data-i="close"></i></button>
+<h2>Test a real shadow</h2><p>Stand a ruler or pole upright on level ground in direct sunlight. Measure from its base to the tip of its shadow.</p>
+<div class="pair"><label>Date in Chandigarh<input type="date" id="fielddate" min="2000-01-01" max="2099-12-31"></label><label>Time (IST)<input type="time" id="fieldtime"></label></div>
+<button id="now">Use current time in Chandigarh</button>
+<div class="pair"><label>Object height (cm)<input id="pole" type="number" value="100" min="0.1" step="any"></label><label>Shadow length (cm)<input id="observed" type="number" placeholder="Measured" step="any" min="0"></label></div>
+<div id="prediction" aria-live="polite"></div><button class="primary" id="csv">Save measurement as CSV</button>
+<p class="caveat">This checks the solar calculation only. It cannot validate the campus layout, tree cover or walking paths.</p></dialog>
+<script src="model.js"></script><script src="map.js"></script><script src="app.js"></script></body></html>

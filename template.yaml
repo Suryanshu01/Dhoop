@@ -1,0 +1,42 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Dhoop solar exposure planner
+Resources:
+  Planner:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: handler.handler
+      Runtime: nodejs22.x
+      MemorySize: 512
+      Timeout: 10
+      Events:
+        Home:
+          Type: HttpApi
+          Properties:
+            Method: GET
+            Path: /
+        Assets:
+          Type: HttpApi
+          Properties:
+            Method: GET
+            Path: /{asset}
+        Analysis:
+          Type: HttpApi
+          Properties:
+            Method: GET
+            Path: /api/plan
+        Lens:
+          Type: HttpApi
+          Properties:
+            Method: POST
+            Path: /api/lens
+        Winter:
+          Type: HttpApi
+          Properties:
+            Method: POST
+            Path: /api/winter
+Outputs:
+  PlannerUrl:
+    Description: Dhoop HTTP API
+    Value: !Sub 'https://${ServerlessHttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/'

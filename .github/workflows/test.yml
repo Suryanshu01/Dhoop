@@ -1,0 +1,33 @@
+name: Test Dhoop and AWS SAM
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: aws-actions/setup-sam@v2
+      - run: node --test test.js
+      - run: sam validate --lint --region ap-south-1
+      - run: sam build
+      - run: node replay.js --sam
+      - run: node package-release.js && node verify-release.js
+      - name: Invoke the planner through the SAM local HTTP API
+        run: |
+          set -euo pipefail
+          sam local start-api --region ap-south-1 --port 3000 > /tmp/sam.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true; cat /tmp/sam.log' EXIT
+          curl --retry 15 --retry-delay 5 --retry-connrefused --fail --silent --show-error http://127.0.0.1:3000/ | grep dhoop-lambda
+          curl -fsS http://127.0.0.1:3000/model.js > /dev/null
+          curl -fsS 'http://127.0.0.1:3000/api/plan?mode=walk&a=21&b=34&date=2026-12-18&minute=720' | tee /tmp/result.json
+          jq -e '.result.best.pct > .result.shortest.pct' /tmp/result.json
+          node -e "console.log(JSON.stringify({date:'2026-12-18',lat:30.77,lon:76.79,views:[{kind:'photo',bearing:180,aspect:1.5,fov:90,horizon:.8,profile:Array(120).fill(.6)}]}))" > /tmp/sky.json
+          for mode in winter lens; do
+            curl -fsS -H 'Content-Type: application/json' -d @/tmp/sky.json "http://127.0.0.1:3000/api/$mode" | jq -e '{requestId, count: (.result | length)}'
+          done

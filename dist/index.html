@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhoop • Sun lens</title>
+<link rel="stylesheet" href="lens.css">
+</head><body>
+<header><div class="wrap top"><a class="brand" style="text-decoration:none;color:inherit" href="index.html" aria-label="Return to Sun Lens"><svg viewBox="0 0 50 42" width="45" fill="#ff762c"><path d="M9 29a16 16 0 0 1 32 0Z"/><g stroke="#ff762c" stroke-width="3.3" stroke-linecap="round"><path d="M25 3v5M12 7l3 4M38 7l-3 4M4 17l4 2M46 17l-4 2M4 29h42M11 35h28M20 40h10"/></g></svg>Dhoop</a>
+<nav><a class="here" href="index.html"><i data-icon="sun"></i>Sun lens</a><a href="campus.html"><i data-icon="map"></i>Campus walks</a></nav>
+<div class="actions"><button id="help" aria-label="Guide"><i data-icon="help"></i><span>Guide</span></button>
+<button class="solid" id="add"><i data-icon="scan"></i>Add a view</button></div>
+</div></header>
+<main class="wrap">
+<div class="context"><div class="side"><button id="location"><i data-icon="pin"></i><span id="city">Chandigarh</span><i data-icon="chev"></i></button>
+<label class="day"><i data-icon="calendar"></i><span id="day"></span><input type="date" id="date" min="2000-01-01" max="2099-12-31" aria-label="Forecast date"></label>
+<button id="now">Now</button></div>
+<div class="side tail"><span id="source">Illustrated example</span><span class="divider"></span><span>Clear sky · IST</span></div>
+</div>
+<div class="layout">
+<div class="scene card">
+<div class="stage">
+<canvas id="view" aria-label="View with the day's sun path. Drag sideways to change time."></canvas>
+<div class="views" id="views"></div>
+<div class="toptools"><button id="profile" title="Show or hide skyline" aria-label="Show or hide skyline"><i data-icon="outline"></i></button><button id="expand" title="Expand view" aria-label="Expand view"><i data-icon="expand"></i></button></div>
+<div id="editbar" hidden><button id="configure"><i data-icon="tune"></i>Calibrate</button><button id="forget" title="Remove view"><i data-icon="trash"></i></button></div>
+<div class="key"><span><b></b>Direct sun</span><span><b></b>Blocked</span></div>
+</div>
+<div class="clockrow">
+<button aria-label="Play or pause the day" id="play"></button>
+<div class="clock" id="clock"></div>
+<div class="track"><div id="ribbon"></div><div class="needle" id="needle"></div>
+<input type="range" min="300" max="1199" id="time" aria-label="Local time">
+<div id="ticks"></div></div>
+</div>
+</div>
+<aside class="card">
+<div id="summary"></div>
+<div class="switcher" id="switcher"></div>
+<div class="bottom"><div class="between"><h2>Sun windows</h2><button id="compare" class="link">Compare</button></div><div id="windows"></div></div>
+<button class="seasonLink" id="winter"><i data-icon="calendar"></i>Explore the winter <span id="months">Nov – Mar</span></button>
+</aside>
+</div>
+<div class="foot"><span id="note"></span><button id="engine" class="link"><i data-icon="nodes"></i><span>How it's calculated</span></button></div>
+<div id="more" hidden></div>
+</main>
+<dialog id="guide"><form method="dialog"><button class="close" aria-label="Close">×</button></form>
+<h2>Find winter sun from a seat</h2>
+<p>The curved line follows the sun. The solid parts clear your skyline. Dashed parts pass behind a building, tree or hill. Drag the picture or move the clock to explore.</p>
+<h3>Try your own view</h3>
+<p>Take a level landscape photo from where you sit. Include open sky above the rooftops. Use the regular 1× lens, avoid zoom and keep the phone upright without roll. Avoid looking directly at the sun. Use a compass to record the direction the camera faces relative to true north.</p>
+<p>Choose <b>Add a view</b>. Confirm the lens width, bearing and horizon. Check the line Dhoop finds and draw over mistakes. Add a second view from another seat to compare and plan a move. The time you need to walk between seats is adjustable.</p>
+<h3>What the numbers mean</h3>
+<p>The estimate assumes a clear sky. Clouds, smog, foliage gaps and camera errors can change it. A blank interval means the sun is outside the frame or below the horizon. A low camera angle can miss overhead sunlight entirely.</p>
+<p>The illustrated courtyards and PEC walk map are examples. Your photos remain in this tab. When using the AWS version, only the numeric skyline, camera settings, coordinates and date are sent for analysis.</p>
+<button id="introAdd" class="solid">Add a view</button></dialog>
+<dialog id="town"><form method="dialog"><button aria-label="Close" class="close">×</button></form>
+<h2>Where are you sitting?</h2><p>All times use Indian Standard Time. Use the same location for both seats.</p>
+<div id="cities"></div><div class="inputs"><label>Latitude<input type="number" id="lat" min="6" max="38" step="any"></label><label>Longitude<input type="number" id="lon" min="68" max="98" step="any"></label></div>
+<div class="between"><button class="link" id="gps"><i data-icon="pin"></i>Use my location</button><button class="solid" id="coords">Apply</button></div><p id="geoMsg" role="status"></p></dialog>
+<dialog id="scan"><form method="dialog"><button class="close" aria-label="Close">×</button></form>
+<h2 id="scanTitle">Add a view</h2>
+<div id="startScan">
+<p>Take a landscape photo from your seat. Keep the horizon level, include the skyline and note the camera’s compass bearing. Use the main 1× lens.</p>
+<label class="upload"><i data-icon="scan"></i><b>Choose a photo</b><span>JPEG, PNG or WebP · up to 20 MB</span><input type="file" accept="image/jpeg,image/png,image/webp" id="photo"></label>
+<div class="or">or</div><button id="tryPhoto" class="ghost">Practise on a sample image</button>
+<p class="small">Dhoop finds the skyline on this device. Photos stay on this device. JPEG timestamps and lens details can prefill calibration. New views disappear when you reload the page.</p></div>
+<div id="editor" hidden>
+<div class="calbody">
+<div class="preview"><canvas id="trace"></canvas><div class="between"><b>Draw to correct the orange skyline.</b><button class="link" id="undo">Undo</button></div>
+<p class="small">Align the white dashed line with eye level. For a level camera, keep it centred. Sky above the orange line counts as clear. Grey parts of the day fall outside this view or below the horizon.</p>
+<div id="quality"></div>
+<div id="sunfix"><b>Use the sun as a compass</b>
+<p class="small" id="fixNote">If your photo already shows the sun, enter its capture time and tap its centre. Confirm the location, day and lens width first.</p>
+<label>Photo date<input id="capturedOn" type="date" min="2000-01-01" max="2099-12-31"></label><div class="between"><input type="time" id="capture" aria-label="Capture time in IST"><button id="anchor" class="ghost">Mark the sun</button></div>
+<p id="fixStatus" role="status"></p></div></div>
+<div class="settings">
+<label>Seat name<input type="text" maxlength="26" id="name"></label>
+<div class="inputs"><label>Bearing (°)<input type="number" min="0" max="360" step="any" id="bearing"></label>
+<label>Lens width (°)<input type="number" min="20" max="125" id="fov"></label></div>
+<p class="small">Use true north as 0°, south as 180°. Enter your camera’s horizontal field of view. These are estimates until calibrated.</p>
+<label>Eye level <output id="position"></output><input type="range" id="horizon" min="0" max="145" step="0.01"></label>
+<label>Sky detection<input type="range" id="threshold" min="-55" max="55" value="0"></label>
+<p class="small">Changing detection replaces hand edits.</p>
+<button id="save" class="solid">Predict sunlight</button></div>
+</div></div><p id="scanMsg" role="status"></p></dialog>
+<dialog id="comparison"><form method="dialog"><button class="close" aria-label="Close">×</button></form>
+<h2>Compare seats</h2><p>Check direct sunlight at each seat. Select a row to switch views.</p><div id="rows"></div>
+<label class="move">Minutes to move between seats<input id="transfer" type="number" min="0" max="60" value="3"></label>
+<button class="solid" id="apply">Apply</button></dialog>
+<dialog id="season">
+<form method="dialog"><button class="close" aria-label="Close">×</button></form>
+<h2>A winter in one view</h2><p id="winterTitle"></p>
+<div id="seasonWrap"><canvas id="seasonMap" aria-label="Winter sunlight calendar. Select a day with the date slider."></canvas></div>
+<input id="seasonDay" type="range" min="0" max="150" aria-label="Day of winter">
+<div class="keySeason"><span>Direct sun</span><span>Blocked</span><span>Out of frame</span></div>
+<p id="winterDetail"></p>
+<button class="solid" id="gotoDay">Explore this day</button>
+<p class="small" id="winterCompute"></p>
+</dialog>
+<dialog id="math"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h2>Behind the prediction</h2><div id="stats"></div>
+<p>Dhoop computes the solar position at one-minute intervals from 5 AM to 8 PM IST using NOAA’s fractional-year equations. It projects each position into your camera frame, then compares it with the skyline in that image column.</p>
+<p>The sample courtyards use a panoramic projection. Your photos use a pinhole camera model with a level horizon and no roll or lens distortion. Angular estimates depend on the calibration. A switch is suggested only when the other seat gets direct sun on arrival and offers more extra minutes than the transfer takes.</p>
+<p id="server"></p><button class="ghost" id="export">Export forecast CSV</button></dialog>
+<script src="model.js"></script><script src="lens-engine.js"></script><script src="courtyard.js"></script><script src="photo-meta.js"></script><script src="lens.js"></script>
+</body></html>
